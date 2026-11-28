@@ -253,3 +253,66 @@ a { color: inherit; }
 .premium-edit-btn { border-radius: 7px !important; color: var(--accent) !important; background: #efe9df !important; }
 .pagination-btn { border-color: var(--line) !important; border-radius: 7px !important; color: var(--ink) !important; background: #fdfbf7 !important; }
 .pagination-btn:hover:not(:disabled) { transform: none !important; color: #fff !important; background: var(--accent) !important; }
+
+/* Responsive safeguards. These only change layout below desktop widths and keep
+   the existing visual system and application behaviour intact. */
+img, svg, video, canvas { max-width: 100%; }
+
+@media (max-width: 991px) {
+  .navbar { margin-right: 18px; margin-left: 18px; }
+  .navbar .navbar-collapse { max-width: 100%; }
+  .navbar .navbar-nav { width: 100%; }
+  .navbar .nav-link { min-height: 44px; display: flex; align-items: center; }
+  .navbar .d-flex.ms-auto { width: 100%; }
+  .navbar .user-menu { width: 100%; justify-content: space-between; }
+
+  .blog-details-page { padding: 48px 20px 76px !important; }
+  .article-content { padding: clamp(24px, 5vw, 40px) !important; }
+  .article-title { font-size: clamp(2rem, 7vw, 3.4rem) !important; }
+  .hero-image-wrapper { min-height: 260px !important; height: min(55vw, 420px) !important; }
+}
+
+@media (max-width: 767px) {
+  .navbar { margin-top: 12px; margin-right: 10px; margin-left: 10px; padding: 9px 12px; }
+  .navbar-toggler { min-width: 44px; min-height: 44px; }
+  .navbar .d-flex.ms-auto, .navbar .d-flex.gap-3 { align-items: stretch !important; }
+  .navbar .btn-modern { min-height: 44px; flex: 1 1 0; }
+  .navbar .dropdown-menu { position: static; width: 100%; margin-top: 4px; }
+
+  .blog-details-page { padding: 28px 12px 56px !important; }
+  .article-container { border-radius: 12px !important; }
+  .hero-image-wrapper { min-height: 210px !important; height: min(62vw, 320px) !important; }
+  .hero-overlay { padding: 14px !important; }
+  .article-badge { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .article-content { padding: 24px 18px !important; }
+  .article-title { margin-bottom: 22px !important; font-size: clamp(2rem, 10vw, 2.8rem) !important; line-height: 1.02 !important; overflow-wrap: anywhere; }
+  .article-meta { align-items: flex-start !important; gap: 14px !important; margin-bottom: 22px !important; }
+  .author-card { min-width: 0; }.author-name, .author-role, .publish-date { overflow-wrap: anywhere; }
+  .category-wrapper { gap: 6px !important; margin-bottom: 24px !important; }.category-chip { max-width: 100%; overflow-wrap: anywhere; }
+  .content-divider { margin: 26px 0 !important; }
+
+  .markdown-container { min-width: 0; font-size: 16px !important; line-height: 1.75 !important; overflow-wrap: anywhere; }
+  .markdown-container :is(h1, h2, h3, h4) { line-height: 1.16 !important; overflow-wrap: anywhere; }
+  .markdown-container h1 { font-size: 1.65em !important; }.markdown-container h2 { font-size: 1.4em !important; }.markdown-container h3 { font-size: 1.18em !important; }
+  .markdown-container p, .markdown-container li { overflow-wrap: anywhere; }
+  .markdown-container blockquote { margin: 1.25em 0 !important; padding-left: 14px !important; }
+  .markdown-container pre { width: 100%; max-width: 100%; margin: 18px 0 !important; padding: 14px !important; border-radius: 8px !important; -webkit-overflow-scrolling: touch; }
+  .markdown-container pre code { display: block; min-width: max-content; padding: 0 !important; font-size: 13px !important; line-height: 1.65 !important; white-space: pre; }
+  .markdown-container :not(pre) > code { overflow-wrap: anywhere; }
+  .markdown-container img { display: block; width: 100%; height: auto; margin: 18px 0; border-radius: 10px !important; }
+  .markdown-container table { display: block; width: 100%; max-width: 100%; margin: 18px 0; overflow-x: auto; -webkit-overflow-scrolling: touch; white-space: nowrap; }
+  .markdown-container th, .markdown-container td { padding: 9px 10px !important; font-size: 14px; }
+
+  .article-not-found { margin: 48px 14px !important; padding: 28px 22px !important; }.article-not-found h1 { font-size: 32px !important; }
+  .topic-dashboard, .topic-page { padding-bottom: 64px !important; }
+  .post-card, .topic-card { min-width: 0; }
+  .post-card h2, .topic-card h2, .blog-title { overflow-wrap: anywhere; }
+}
+
+@media (max-width: 390px) {
+  .navbar .brand-title { font-size: 15px; }
+  .navbar .d-flex.gap-3 { gap: 8px !important; }
+  .navbar .btn-modern { padding-right: 10px; padding-left: 10px; font-size: 12px; }
+  .article-content { padding-right: 14px !important; padding-left: 14px !important; }
+  .markdown-container { font-size: 15px !important; }
+}
